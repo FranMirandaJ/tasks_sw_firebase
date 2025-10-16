@@ -22,3 +22,6 @@ API REST para la administración de tareas (CRUD) usando Node.js y Express.
    ```
 
 El servidor se ejecuta por defecto en http://localhost:3000
+
+# Para docuemntar APIS
+rutas de API | metodo | parametro (body, params) | descripcion 

@@ -4,9 +4,12 @@
   "description": "API REST para administración de tareas (CRUD)",
   "main": "src/app.js",
   "scripts": {
-    "start": "node src/app.js"
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js"
   },
   "dependencies": {
-    "express": "^4.18.2"
+    "bcryptjs": "3.0.2",
+    "express": "4.18.2",
+    "jsonwebtoken": "9.0.2"
   }
 }
