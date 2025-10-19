@@ -4,7 +4,7 @@ require("dotenv").config();
 const serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT_KEY;
 
 if (!serviceAccountJson) {
-    console.error("FIREBASE_SERVICE_ACCOUNT environment variable is not set.");
+    console.error("FIREBASE_SERVICE_ACCOUNT_KEY environment variable is not set.");
     process.exit(1);
 }
 
@@ -14,6 +14,6 @@ admin.initializeApp({
   credential: admin.credential.cert(serviceAccount)
 });
 
-const db= admin.firestore();
+const db = admin.firestore();
 
 module.exports = {admin, db};

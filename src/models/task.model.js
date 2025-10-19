@@ -1,18 +1,9 @@
 // const { randomUUID } = require("node:crypto");
 const { db } = require("./firebase");
-const { ConectionError, ValidationError } = require("../utils/errors");
+const { ConnectionError, ValidationError } = require("../utils/errors");
 const { validateTask } = require("../utils/validations");
 
 const tasksCollection = db.collection('tasks');
-
-// let tasks = [
-//   {
-//     id: randomUUID(),
-//     title: "Tarea de ejemplo",
-//     description: "Esta es una tarea de ejemplo",
-//     completed: false,
-//   },
-// ];
 
 async function findAll() {
   try {
@@ -24,7 +15,7 @@ async function findAll() {
     return tasks;
   } catch (error) {
     console.error("Error al obtener las tareas:", error);
-    throw new ConectionError('Error de conexión con la base de datos.');
+    throw new ConnectionError('Error de conexión con la base de datos.');
   }
 }
 
@@ -37,7 +28,7 @@ async function findById(id) {
     return { id: doc.id, ...doc.data() };
   } catch (error) {
     console.error("Error al obtener la tarea:", error);
-    throw new ConectionError('Error de conexión con la base de datos.');
+    throw new ConnectionError('Error de conexión con la base de datos.');
   }
 }
 
@@ -60,7 +51,7 @@ async function addTask(data) {
     return { id: docRef.id, ...newTask };
   } catch (error) {
     console.error("Error al agregar la tarea:", error);
-    throw new ConectionError('Error de conexión con la base de datos.');
+    throw new ConnectionError('Error de conexión con la base de datos.');
   }
 }
 
@@ -83,7 +74,7 @@ async function updateTask(id, data) {
 
   } catch (error) {
     console.error("Error al actualizar la tarea:", error);
-    throw new ConectionError('Error de conexión con la base de datos.');
+    throw new ConnectionError('Error de conexión con la base de datos.');
   }
 }
 
@@ -99,7 +90,7 @@ async function deleteTask(id) {
 
   } catch (error) {
     console.error("Error al eliminar la tarea:", error);
-    throw new ConectionError('Error de conexión con la base de datos.');
+    throw new ConnectionError('Error de conexión con la base de datos.');
   }
 }
 
