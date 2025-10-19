@@ -1,5 +1,6 @@
 const Task = require("../models/task.model");
 const { ConnectionError, ValidationError } = require("../utils/errors");
+const { validateTask } = require("../utils/validations");
 
 async function findAll(req, res) {
   try {
@@ -26,16 +27,16 @@ async function findById(req, res) {
 }
 
 async function addTask(req, res) {
-
   try {
+    validateTask(req.body);
     const newTask = await Task.addTask(req.body);
     res.status(201).json(newTask);
   } catch (error) {
-    if (error instanceof ConnectionError) {
-      return res.status(500).json({ message: error.message });
-    }
     if (error instanceof ValidationError) {
       return res.status(400).json({ message: error.message });
+    }
+    if (error instanceof ConnectionError) {
+      return res.status(500).json({ message: error.message });
     }
     return res.status(500).json({ message: "Error interno del servidor" });
   }
@@ -44,8 +45,8 @@ async function addTask(req, res) {
 
 async function updateTask(req, res) {
   try {
-    const updated = await Task.updateTask(req.params.id, req.body); 
-    return updated ? res.status(200).json(updated) :  res.status(404).json({ message: "Tarea no encontrada" });
+    const updated = await Task.updateTask(req.params.id, req.body);
+    return updated ? res.status(200).json(updated) : res.status(404).json({ message: "Tarea no encontrada" });
   } catch (error) {
     if (error instanceof ConnectionError) {
       return res.status(500).json({ message: error.message });

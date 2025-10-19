@@ -41,12 +41,6 @@ async function addTask(data) {
   };
 
   try {
-    validateTask(newTask);
-  } catch (error) {
-    throw new ValidationError(error.message);
-  }
-
-  try {
     const docRef = await tasksCollection.add(newTask);
     return { id: docRef.id, ...newTask };
   } catch (error) {
