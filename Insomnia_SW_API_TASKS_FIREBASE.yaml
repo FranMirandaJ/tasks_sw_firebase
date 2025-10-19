@@ -1,0 +1,246 @@
+type: collection.insomnia.rest/5.0
+name: My first collection
+meta:
+  id: wrk_1a6be25156b2420fa398c59f50d1bfc7
+  created: 1760629975812
+  modified: 1760629975812
+  description: ""
+collection:
+  - url: http://localhost:3000
+    name: RAIZ
+    meta:
+      id: req_4d47dee21f51484ca7886ec74bf2dd58
+      created: 1760629975827
+      modified: 1760839503495
+      isPrivate: false
+      description: ""
+      sortKey: -1760629975827
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/api/auth/login
+    name: LOGIN
+    meta:
+      id: req_6e8b39cd0b534e49bddcf9362f2f55a6
+      created: 1760630022899
+      modified: 1760890544461
+      isPrivate: false
+      description: ""
+      sortKey: -1760423578855
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"username": "admin",
+        	"password": "admin"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/api/auth/register
+    name: REGISTER
+    meta:
+      id: req_84dca47120194ddaa4dd5a4caf266c88
+      created: 1760630113742
+      modified: 1760890551171
+      isPrivate: false
+      description: ""
+      sortKey: -1760320380369
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"username": "admin",
+        	"password": "admin"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/api/tasks
+    name: GET ALL TASKS
+    meta:
+      id: req_b39c4ea0c71842b5bac73daa67865be0
+      created: 1760630155477
+      modified: 1760891636209
+      isPrivate: false
+      description: ""
+      sortKey: -1760526777341
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.6.1
+    authentication:
+      type: bearer
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzYwODkxNTE2LCJleHAiOjE3NjA4OTUxMTZ9.II4bN2VufsP97GRVL2F-IP8lyrIigKOZMv6Ojiwh57g
+      prefix: Bearer
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/api/tasks/
+    name: ADD TASK
+    meta:
+      id: req_9337ebafb8f24785b64d87997e422181
+      created: 1760839551330
+      modified: 1760891618619
+      isPrivate: false
+      description: ""
+      sortKey: -1760475178098
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"title": "buenos dias",
+        	"description": "xd"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.6.1
+    authentication:
+      type: bearer
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzYwODkxNTE2LCJleHAiOjE3NjA4OTUxMTZ9.II4bN2VufsP97GRVL2F-IP8lyrIigKOZMv6Ojiwh57g
+      prefix: Bearer
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/api/tasks/TS8vqGpYStjmyjisQl0N
+    name: GET BY ID TASK
+    meta:
+      id: req_363f38d5d0a24a178f0ca03506c72225
+      created: 1760843339048
+      modified: 1760890517163
+      isPrivate: false
+      description: ""
+      sortKey: -1760500977719.5
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.6.1
+    authentication:
+      type: bearer
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzYwODkwMTM1LCJleHAiOjE3NjA4OTM3MzV9.-TFxeYD1_AwTm3239ShsniCrAZoBWGVh65l4ikCLPbg
+      prefix: Bearer
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/api/tasks/TS8vqGpYStjmyjisQl0N
+    name: UPDATE TASK
+    meta:
+      id: req_ee975cea63d14caeb05350dda4e3342b
+      created: 1760843576088
+      modified: 1760890256078
+      isPrivate: false
+      description: ""
+      sortKey: -1760449378476.5
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"title" : "LMAO"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.6.1
+    authentication:
+      type: bearer
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzYwODkwMTM1LCJleHAiOjE3NjA4OTM3MzV9.-TFxeYD1_AwTm3239ShsniCrAZoBWGVh65l4ikCLPbg
+      prefix: Bearer
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/api/tasks/TS8vqGpYStjmyjisQl0N
+    name: DELETE TASK
+    meta:
+      id: req_4de95056107e4d42ad297bdef2641245
+      created: 1760882685934
+      modified: 1760890388855
+      isPrivate: false
+      description: ""
+      sortKey: -1760436478665.75
+    method: DELETE
+    headers:
+      - name: User-Agent
+        value: insomnia/11.6.1
+    authentication:
+      type: bearer
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzYwODkwMTM1LCJleHAiOjE3NjA4OTM3MzV9.-TFxeYD1_AwTm3239ShsniCrAZoBWGVh65l4ikCLPbg
+      prefix: Bearer
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_67864bea2a3e6be8b701fd430a361fe6b35e451b
+    created: 1760629975817
+    modified: 1760629975817
+environments:
+  name: Base Environment
+  meta:
+    id: env_67864bea2a3e6be8b701fd430a361fe6b35e451b
+    created: 1760629975815
+    modified: 1760881996605
+    isPrivate: false
+  data:
+    TOKEN_JWT: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjIzZjU3YWEzLTUyN2MtNDQ0Yy05ZjllLWIxZWZmNjcyNzBmMCIsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3NjA4ODE5MTksImV4cCI6MTc2MDg4NTUxOX0.i4nzS-DcMY61kFizJqCSAnimlUUs3iPddgt_473QVYE
