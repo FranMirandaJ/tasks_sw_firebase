@@ -1,35 +1,58 @@
-const {randomUUID} = require('node:crypto');
 const bcrypt = require('bcryptjs');
+const { ConnectionError } = require('../utils/errors');
+const { db } = require("./firebase");
 
-let users = [];
+const usersCollection = db.collection('users');
 
-const findById = (id) => {
+const findById = async (id) => {
+    try {
+        const querySnapshot = await usersCollection.where('id', '==', id).get();
 
-    const userFind = users.find(u => u.id === id) || null;
+        if (querySnapshot.empty) return null;
 
-    if (!userFind) return null ;
-    
-    return {id:userFind.id, username:userFind.username};
+        const userDoc = querySnapshot.docs[0];
+
+        return userDoc.data();
+    } catch (error) {
+        console.error("Error al buscar el usuario:", error);
+        throw new ConnectionError('Error de conexión con la base de datos.');
+
+    }
 };
 
-const findByUsername = (username) => {
-    return users.find(u => u.username === username) || null;
+const findByUsername = async (username) => {
+    try {
+        const querySnapshot = await usersCollection.where('username', '==', username).get();
+
+        if (querySnapshot.empty) return null;
+
+        const userDoc = querySnapshot.docs[0];
+
+        return userDoc.data();
+
+    } catch (error) {
+        console.error("Error al buscar el usuario:", error);
+        throw new ConnectionError('Error de conexión con la base de datos.');
+    }
 };
 
-const createUser = async({username, password}) => {
+const createUser = async ({ username, password }) => {
 
-    const existing = users.find(u => u.username === username);
-    if (existing) return null;
+    try {
+        const existingUser = await findByUsername(username);
 
-    const hashedPass = await bcrypt.hash(password, 10);
-
-    const user = {
-        id: randomUUID(),
-        username,
-        password: hashedPass
-    };
-    users.push(user);
-    return {id: user.id, username: user.username};
+        if (existingUser) return null;
+        const hashedPass = await bcrypt.hash(password, 10);
+        const newUser = {
+            username,
+            password: hashedPass
+        };
+        const docRef = await usersCollection.add(newUser);
+        return { id: docRef.id, username: newUser.username };
+    } catch (error) {
+        console.error("Error al crear el usuario:", error);
+        throw new ConnectionError('Error de conexión con la base de datos.');
+    }
 };
 
-module.exports = {findById, findByUsername, createUser};
+module.exports = { findById, findByUsername, createUser };
